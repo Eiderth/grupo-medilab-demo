@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Grupo Medilab | Demo móvil completa</title>
+  <style>
+/* ============================================================
+   Grupo Medilab — Landing pública
+   Mobile-first, sin librerías externas
+   ============================================================ */
+
+:root {
+  --primary: #0F4C81;
+  --primary-dark: #0A355B;
+  --accent: #10B981;
+  --accent-dark: #0E9668;
+  --bg: #F8FAFC;
+  --ink: #0F172A;
+  --muted: #52657A;
+  --line: #DDE7F0;
+  --white: #FFFFFF;
+  --soft: #EAF3FA;
+  --shadow: 0 18px 45px rgba(15, 76, 129, .12);
+  --shadow-sm: 0 6px 20px rgba(15, 76, 129, .08);
+  --radius: 18px;
+  --radius-sm: 12px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; }
+img, svg { max-width: 100%; display: block; }
+
+.l-container { width: min(100% - 32px, 1120px); margin-inline: auto; }
+.l-section { padding: 78px 0; }
+.l-eyebrow {
+  display: inline-block;
+  font-size: .74rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--accent-dark); margin-bottom: 10px;
+}
+.l-h2 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.2; letter-spacing: -.8px;
+  color: var(--primary-dark); margin: 0 0 14px; font-weight: 800;
+}
+.l-lead { color: var(--muted); font-size: 1rem; margin: 0; }
+.l-center { text-align: center; }
+.l-center .l-lead { margin-inline: auto; max-width: 620px; }
+.l-heading { margin-bottom: 42px; }
+
+/* ---------- Botones ---------- */
+.l-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  padding: 13px 22px; border-radius: 50px; border: 2px solid transparent;
+  font-size: .93rem; font-weight: 800; cursor: pointer;
+  transition: transform .25s ease, background .25s ease, box-shadow .25s ease, color .25s ease;
+  text-align: center;
+}
+.l-btn:hover { transform: translateY(-2px); }
+.l-btn:active { transform: translateY(0); }
+.l-btn svg { width: 19px; height: 19px; }
+.l-btn-primary { background: var(--primary); color: #fff; box-shadow: 0 10px 24px rgba(15, 76, 129, .25); }
+.l-btn-primary:hover { background: var(--primary-dark); }
+.l-btn-accent { background: var(--accent); color: #fff; box-shadow: 0 10px 24px rgba(16, 185, 129, .25); }
+.l-btn-accent:hover { background: var(--accent-dark); }
+.l-btn-ghost { background: transparent; color: var(--primary); border-color: #BFD6E8; }
+.l-btn-ghost:hover { background: var(--soft); }
+.l-btn-block { width: 100%; }
+.l-btn-sm { padding: 9px 16px; font-size: .82rem; }
+
+/* ---------- Header ---------- */
+.l-header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,.94); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.l-header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 72px; gap: 16px; }
+.l-logo { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.l-logo-mark {
+  width: 40px; height: 40px; border-radius: 12px;
+  display: grid; place-items: center; color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  box-shadow: var(--shadow-sm);
+}
+.l-logo-mark svg { width: 23px; height: 23px; }
+.l-logo-text { font-weight: 800; font-size: 1.22rem; letter-spacing: -.4px; color: var(--primary-dark); line-height: 1.1; }
+.l-logo-text small { display: block; font-size: .62rem; font-weight: 700; color: var(--muted); letter-spacing: .3px; }
+.l-nav { display: flex; align-items: center; gap: 24px; margin-left: auto; }
+.l-nav a { font-size: .88rem; font-weight: 700; color: var(--muted); }
+.l-nav a:hover { color: var(--primary); }
+.l-header-cta { display: none; }
+.l-menu-btn {
+  display: grid; place-items: center;
+  width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 12px;
+  background: #fff; cursor: pointer; color: var(--primary); order: 3;
+}
+.l-menu-btn svg { width: 22px; height: 22px; }
+
+/* ---------- Hero ---------- */
+.l-hero {
+  position: relative; overflow: hidden;
+  padding: 62px 0 70px;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(16,185,129,.14), transparent 42%),
+    linear-gradient(180deg, #fff 0%, var(--soft) 100%);
+}
+.l-hero-grid { display: grid; grid-template-columns: 1fr; gap: 38px; align-items: center; }
+.l-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #fff; border: 1px solid #CDE4D9; color: var(--accent-dark);
+  padding: 7px 14px; border-radius: 50px; font-size: .8rem; font-weight: 800;
+  box-shadow: var(--shadow-sm);
+}
+.l-badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: block; }
+.l-hero h1 {
+  font-size: clamp(2.2rem, 7vw, 3.8rem);
+  line-height: 1.1; letter-spacing: -1.6px;
+  color: var(--primary-dark); margin: 20px 0 16px; font-weight: 800;
+}
+.l-hero h1 span { color: var(--accent-dark); display: block; }
+.l-hero p { color: var(--muted); font-size: 1.05rem; margin: 0 0 26px; max-width: 560px; }
+.l-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.l-hero-actions .l-btn { flex: 1 1 auto; }
+
+.l-hero-card {
+  position: relative;
+  background: #fff; border: 1px solid var(--line); border-radius: 26px;
+  padding: 22px; box-shadow: var(--shadow);
+}
+.l-hero-card-top {
+  display: flex; align-items: center; gap: 12px;
+  border-bottom: 1px dashed var(--line); padding-bottom: 16px; margin-bottom: 16px;
+}
+.l-hero-card-icon {
+  width: 46px; height: 46px; border-radius: 14px; flex: 0 0 46px;
+  display: grid; place-items: center; background: var(--soft); color: var(--primary);
+}
+.l-hero-card-icon svg { width: 24px; height: 24px; }
+.l-hero-card-top strong { display: block; font-size: .95rem; color: var(--primary-dark); }
+.l-hero-card-top small { color: var(--muted); font-size: .78rem; }
+.l-hero-facts { display: grid; gap: 12px; }
+.l-fact { display: flex; gap: 11px; align-items: flex-start; font-size: .88rem; }
+.l-fact b {
+  flex: 0 0 24px; height: 24px; border-radius: 8px; display: grid; place-items: center;
+  background: rgba(16,185,129,.12); color: var(--accent-dark); font-size: .75rem;
+}
+.l-fact span { color: var(--muted); }
+.l-fact strong { color: var(--primary-dark); display: block; }
+.l-float-note {
+  position: absolute; right: 14px; bottom: -14px;
+  background: var(--accent); color: #fff; font-size: .74rem; font-weight: 800;
+  padding: 9px 14px; border-radius: 12px; box-shadow: 0 12px 24px rgba(16,185,129,.3);
+}
+
+/* ---------- Servicios ---------- */
+.l-services { background: #fff; }
+.l-grid-3 { display: grid; grid-template-columns: 1fr; gap: 18px; }
+.l-service {
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 26px 22px; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  display: flex; flex-direction: column;
+}
+.l-service:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: #B6D3E8; }
+.l-service-icon {
+  width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center;
+  background: var(--soft); color: var(--primary); margin-bottom: 16px;
+}
+.l-service-icon svg { width: 27px; height: 27px; }
+.l-service h3 { font-size: 1.08rem; margin: 0 0 8px; color: var(--primary-dark); }
+.l-service p { color: var(--muted); font-size: .9rem; margin: 0 0 18px; flex: 1; }
+.l-service .l-btn { align-self: flex-start; }
+
+/* ---------- FAQ ---------- */
+.l-faq-wrap { display: grid; grid-template-columns: 1fr; gap: 24px; }
+.l-faq { display: grid; gap: 12px; }
+.l-faq details {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  overflow: hidden; transition: border-color .2s ease, box-shadow .2s ease;
+}
+.l-faq details[open] { border-color: #A9CCE6; box-shadow: var(--shadow-sm); }
+.l-faq summary {
+  cursor: pointer; list-style: none; padding: 17px 46px 17px 18px;
+  font-weight: 700; font-size: .94rem; color: var(--primary-dark); position: relative;
+}
+.l-faq summary::-webkit-details-marker { display: none; }
+.l-faq summary::after {
+  content: '+'; position: absolute; right: 17px; top: 50%; transform: translateY(-50%);
+  width: 24px; height: 24px; border-radius: 8px; background: var(--soft); color: var(--primary);
+  display: grid; place-items: center; font-weight: 800;
+}
+.l-faq details[open] summary::after { content: '−'; }
+.l-faq details p { margin: 0; padding: 0 18px 18px; color: var(--muted); font-size: .9rem; }
+.l-faq aside {
+  background: linear-gradient(145deg, var(--primary), var(--primary-dark)); color: #fff;
+  border-radius: var(--radius); padding: 26px; align-self: start;
+}
+.l-faq aside h3 { margin: 0 0 8px; font-size: 1.1rem; }
+.l-faq aside p { font-size: .88rem; opacity: .9; margin: 0 0 18px; }
+.l-faq aside .l-btn { background: #fff; color: var(--primary-dark); }
+
+/* ---------- Agendamiento ---------- */
+.l-booking { background: linear-gradient(180deg, var(--soft), #fff); }
+.l-booking-grid { display: grid; grid-template-columns: 1fr; gap: 26px; align-items: start; }
+.l-form-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 24px;
+  padding: 24px; box-shadow: var(--shadow);
+}
+.l-form-grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
+.l-field { display: grid; gap: 6px; }
+.l-field label { font-size: .8rem; font-weight: 800; color: var(--primary-dark); }
+.l-field input, .l-field select, .l-field textarea {
+  width: 100%; padding: 12px 13px; border: 1px solid var(--line); border-radius: 11px;
+  background: var(--bg); color: var(--ink); font-size: .92rem;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.l-field textarea { resize: vertical; min-height: 92px; }
+.l-field input:focus, .l-field select:focus, .l-field textarea:focus {
+  outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15,76,129,.12); background: #fff;
+}
+.l-form-note { font-size: .8rem; color: var(--muted); margin: 0; }
+.l-error { color: #B42318 !important; font-size: .84rem; margin: 0; }
+
+.l-receipt {
+  margin-top: 20px; border: 1px solid #A7E3CD; background: #F0FDF7;
+  border-radius: 16px; padding: 18px; display: none;
+}
+.l-receipt.visible { display: block; animation: l-aparece .35s ease; }
+@keyframes l-aparece { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.l-receipt-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.l-receipt-check {
+  width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff;
+  display: grid; place-items: center; font-weight: 900;
+}
+.l-receipt-head strong { display: block; color: var(--accent-dark); font-size: .98rem; }
+.l-receipt-head small { color: var(--muted); font-size: .78rem; }
+.l-receipt-folio {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .95rem;
+  background: #fff; border: 1px dashed #A7E3CD; border-radius: 10px; padding: 9px 12px;
+  margin-bottom: 12px; color: var(--primary-dark); font-weight: 800;
+}
+.l-receipt-dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: .85rem; margin: 0 0 16px; }
+.l-receipt-dl dt { color: var(--muted); }
+.l-receipt-dl dd { margin: 0; color: var(--primary-dark); font-weight: 700; }
+.l-receipt .l-btn { background: #25D366; color: #fff; box-shadow: 0 10px 20px rgba(37,211,102,.25); }
+
+.l-booking-info { display: grid; gap: 14px; }
+.l-info-box {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px;
+}
+.l-info-box h3 { margin: 0 0 10px; font-size: .98rem; color: var(--primary-dark); }
+.l-info-box p { margin: 0; font-size: .88rem; color: var(--muted); }
+.l-info-box a { color: var(--primary); font-weight: 800; }
+
+/* ---------- Ubicación ---------- */
+.l-location { background: #fff; }
+.l-map-card {
+  display: block; border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; box-shadow: var(--shadow-sm); margin-top: 10px;
+}
+.l-map-visual {
+  height: 190px; display: grid; place-items: center; text-align: center;
+  background:
+    linear-gradient(rgba(15,76,129,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15,76,129,.06) 1px, transparent 1px),
+    var(--soft);
+  background-size: 28px 28px;
+  color: var(--primary-dark);
+}
+.l-map-visual svg { width: 44px; height: 44px; color: var(--accent-dark); margin-bottom: 8px; }
+.l-map-visual strong { display: block; font-size: .95rem; }
+.l-map-visual small { color: var(--muted); }
+.l-map-card-footer { padding: 14px 18px; font-weight: 800; font-size: .88rem; color: var(--primary); display: flex; justify-content: space-between; align-items: center; }
+
+/* ---------- Footer ---------- */
+.l-footer { background: var(--primary-dark); color: #CFE0EE; padding: 48px 0 24px; }
+.l-footer-grid { display: grid; grid-template-columns: 1fr; gap: 26px; }
+.l-footer .l-logo-text { color: #fff; }
+.l-footer .l-logo-mark { background: rgba(255,255,255,.14); }
+.l-footer p { font-size: .86rem; margin: 12px 0 0; }
+.l-footer-links { display: grid; gap: 9px; font-size: .86rem; }
+.l-footer-links a:hover { color: #fff; }
+.l-footer-bottom { border-top: 1px solid rgba(255,255,255,.13); margin-top: 26px; padding-top: 18px; font-size: .78rem; opacity: .8; }
+
+/* ---------- WhatsApp flotante ---------- */
+.l-wa-float {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 110;
+  width: 200px;
+  height: 70px;
+  border-radius: 24px;
+  background: #25D366;
+  color: #fff;
+  display: grid;
+  gap: 5px;
+  place-items: center;
+  padding: 5px;
+  box-shadow: 0 12px 28px rgba(37,211,102,.42);
+  transition: transform .25s ease;
+  font-weight: 500;
+  animation: sacudir 2s ease-in-out infinite;
+}
+@keyframes sacudir {
+  0%{
+    transform: rotate(0deg);
+  }
+  90%{
+    transform: rotate(0deg);
+  }
+  92%{
+    transform: rotate(-4deg);
+  }
+  94%{
+    transform: rotate(4deg);
+  }
+  98%{
+    transform: rotate(-4deg);
+  }
+  100%{
+    transform: rotate(0deg);
+  }
+
+}
+.l-wa-float:hover { transform: scale(1.08); }
+.l-wa-float svg { width: 29px; height: 29px; }
+
+/* ---------- Tablet / Desktop ---------- */
+@media (min-width: 720px) {
+  .l-hero { padding: 88px 0 96px; }
+  .l-hero-grid { grid-template-columns: 1.08fr .92fr; gap: 48px; }
+  .l-hero-actions .l-btn { flex: 0 0 auto; }
+  .l-grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .l-faq-wrap { grid-template-columns: 1.35fr .65fr; }
+  .l-booking-grid { grid-template-columns: 1.35fr .65fr; }
+  .l-form-grid { grid-template-columns: 1fr 1fr; }
+  .l-form-grid .l-field:last-of-type { grid-column: 1 / -1; }
+  .l-footer-grid { grid-template-columns: 1.4fr 1fr; }
+}
+
+@media (min-width: 920px) {
+  .l-header-cta { display: inline-flex; }
+  .l-menu-btn { display: none; }
+  .l-nav {
+    display: flex !important; position: static; box-shadow: none; border: 0;
+    padding: 0; flex-direction: row; gap: 24px; background: transparent;
+  }
+}
+
+/* ---------- Menú móvil ---------- */
+@media (max-width: 919px) {
+  .l-nav {
+    display: none; position: absolute; top: 72px; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: #fff; border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow); padding: 8px 16px 16px;
+  }
+  .l-nav.open { display: flex; }
+  .l-nav a { padding: 12px 2px; }
+}
+
+@media (max-width: 420px) {
+  .l-hero-actions { flex-direction: column; }
+  .l-hero-actions .l-btn { width: 100%; }
+  .l-form-grid { grid-template-columns: 1fr; }
+  .l-form-grid .l-field:last-of-type { grid-column: auto; }
+}
+
+/* ============================================================
+   Grupo Medilab — Dashboard de recepción
+   Clases con prefijo db- para no colisionar con la landing
+   ============================================================ */
+
+:root {
+  --primary: #0F4C81;
+  --primary-dark: #0A355B;
+  --accent: #10B981;
+  --bg: #F8FAFC;
+  --ink: #0F172A;
+  --muted: #52657A;
+  --line: #DDE7F0;
+  --white: #FFFFFF;
+  --soft: #EAF3FA;
+  --danger: #DC2626;
+  --shadow: 0 18px 45px rgba(15, 76, 129, .12);
+  --shadow-sm: 0 6px 20px rgba(15, 76, 129, .08);
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; }
+svg { display: block; }
+
+[hidden] { display: none !important; }
+
+/* ---------- Bloqueo por PIN ---------- */
+.db-lock {
+  min-height: 100vh; display: grid; place-items: center; padding: 20px;
+  background: radial-gradient(circle at 50% 0%, #E3F0FA, var(--bg) 60%);
+}
+.db-lock-card {
+  width: min(100%, 400px); background: #fff; border: 1px solid var(--line);
+  border-radius: 24px; padding: 32px 26px; box-shadow: var(--shadow); text-align: center;
+}
+.db-lock-icon {
+  width: 58px; height: 58px; margin: 0 auto 16px; border-radius: 18px;
+  display: grid; place-items: center; color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+}
+.db-lock-icon svg { width: 28px; height: 28px; }
+.db-lock-card h1 { font-size: 1.35rem; margin: 0 0 6px; color: var(--primary-dark); }
+.db-lock-card p { color: var(--muted); font-size: .88rem; margin: 0 0 22px; }
+.db-lock-card label { display: block; font-size: .8rem; font-weight: 800; color: var(--primary-dark); text-align: left; margin-bottom: 7px; }
+.db-lock-card input {
+  width: 100%; padding: 14px; text-align: center; letter-spacing: 10px; font-size: 1.3rem;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink);
+}
+.db-lock-card input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15,76,129,.12); }
+.db-lock-error { color: var(--danger); font-size: .84rem; min-height: 1.2em; margin: 10px 0 0; font-weight: 700; }
+.db-lock-hint { font-size: .74rem; color: var(--muted); margin-top: 16px; }
+
+/* ---------- Estructura del dashboard ---------- */
+.db-app { min-height: 100vh; }
+.db-topbar {
+  position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.95);
+  backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+}
+.db-topbar-inner {
+  width: min(100% - 32px, 1200px); margin-inline: auto; min-height: 68px;
+  display: flex; align-items: center; gap: 12px; justify-content: space-between;
+}
+.db-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.db-brand-mark {
+  width: 38px; height: 38px; border-radius: 11px; flex: 0 0 38px;
+  background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff;
+  display: grid; place-items: center;
+}
+.db-brand-mark svg { width: 21px; height: 21px; }
+.db-brand-text strong { display: block; font-size: .98rem; color: var(--primary-dark); line-height: 1.1; }
+.db-brand-text small { font-size: .68rem; color: var(--muted); }
+.db-topbar-actions { display: flex; align-items: center; gap: 8px; }
+.db-mode {
+  font-size: .68rem; font-weight: 800; padding: 6px 10px; border-radius: 50px;
+  background: rgba(16,185,129,.12); color: #0E9668; white-space: nowrap;
+}
+.db-mode.demo { background: rgba(15,76,129,.1); color: var(--primary); }
+.db-main { width: min(100% - 32px, 1200px); margin: 0 auto; padding: 26px 0 60px; }
+
+.db-page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
+.db-page-head h2 { font-size: 1.5rem; margin: 0; color: var(--primary-dark); letter-spacing: -.5px; }
+.db-page-head p { margin: 3px 0 0; color: var(--muted); font-size: .85rem; }
+
+/* ---------- Botones ---------- */
+.db-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  border: 2px solid transparent; border-radius: 10px; padding: 10px 15px;
+  font-size: .82rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.db-btn:hover { transform: translateY(-1px); }
+.db-btn svg { width: 16px; height: 16px; }
+.db-btn-primary { background: var(--primary); color: #fff; }
+.db-btn-primary:hover { background: var(--primary-dark); }
+.db-btn-accent { background: var(--accent); color: #fff; }
+.db-btn-accent:hover { background: #0E9668; }
+.db-btn-ghost { background: #fff; border-color: var(--line); color: var(--primary); }
+.db-btn-ghost:hover { background: var(--soft); }
+.db-btn-danger { background: #FEF2F2; color: var(--danger); border-color: #FECACA; }
+.db-btn-sm { padding: 7px 11px; font-size: .74rem; border-radius: 8px; }
+
+/* ---------- Tarjetas resumen ---------- */
+.db-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
+.db-stat { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow-sm); }
+.db-stat-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.db-stat-label { font-size: .75rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+.db-stat-icon { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--soft); color: var(--primary); }
+.db-stat-icon svg { width: 16px; height: 16px; }
+.db-stat-value { font-size: 1.9rem; font-weight: 800; color: var(--primary-dark); line-height: 1.1; margin-top: 10px; }
+.db-stat.pendientes .db-stat-icon { background: #FFF7E6; color: #B45309; }
+.db-stat.confirmadas .db-stat-icon { background: rgba(16,185,129,.13); color: #0E9668; }
+.db-stat.atendidas .db-stat-icon { background: rgba(15,76,129,.1); color: var(--primary); }
+
+/* ---------- Filtros ---------- */
+.db-panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; }
+.db-filters { padding: 16px; display: grid; grid-template-columns: 1fr; gap: 12px; border-bottom: 1px solid var(--line); }
+.db-field { display: grid; gap: 5px; }
+.db-field label { font-size: .72rem; font-weight: 800; color: var(--primary-dark); text-transform: uppercase; letter-spacing: .4px; }
+.db-field input, .db-field select, .db-field textarea {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px;
+  background: var(--bg); font-size: .86rem; color: var(--ink);
+}
+.db-field input:focus, .db-field select:focus, .db-field textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15,76,129,.1); }
+.db-filters-actions { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
+
+.db-toolbar { padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.db-toolbar strong { font-size: .86rem; color: var(--primary-dark); }
+.db-toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ---------- Tabla ---------- */
+.db-table-wrap { overflow-x: auto; display: none; }
+.db-table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+.db-table th {
+  text-align: left; padding: 12px 14px; background: var(--soft); color: var(--primary-dark);
+  font-size: .7rem; text-transform: uppercase; letter-spacing: .5px; white-space: nowrap;
+}
+.db-table td { padding: 12px 14px; border-top: 1px solid var(--line); vertical-align: middle; }
+.db-table tr:hover td { background: #FCFDFE; }
+.db-nombre { font-weight: 800; color: var(--primary-dark); }
+.db-sub { font-size: .72rem; color: var(--muted); display: block; }
+.db-pill { display: inline-block; padding: 4px 9px; border-radius: 50px; font-size: .7rem; font-weight: 800; white-space: nowrap; }
+.db-pill.pendiente { background: #FFF4D6; color: #92610B; }
+.db-pill.confirmada { background: #DDF7EC; color: #0B7A55; }
+.db-pill.atendida { background: #E4EEF8; color: var(--primary); }
+.db-pill.cancelada { background: #FEECEC; color: #B42318; }
+.db-row-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.db-row-actions select {
+  padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; font-size: .74rem;
+  background: #fff; color: var(--ink); max-width: 130px;
+}
+
+/* ---------- Tarjetas móviles ---------- */
+.db-cards { padding: 14px; display: grid; gap: 12px; }
+.db-card { border: 1px solid var(--line); border-radius: 14px; padding: 15px; background: #fff; }
+.db-card-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+.db-card-head strong { color: var(--primary-dark); font-size: .98rem; }
+.db-card-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: .78rem; margin-bottom: 12px; }
+.db-card-meta span { color: var(--muted); display: block; font-size: .68rem; text-transform: uppercase; font-weight: 800; }
+.db-card-meta b { color: var(--ink); font-size: .8rem; }
+.db-card-actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+.db-empty { padding: 40px 20px; text-align: center; color: var(--muted); font-size: .9rem; }
+
+/* ---------- Modal ---------- */
+.db-modal {
+  position: fixed; inset: 0; z-index: 200; background: rgba(10, 53, 91, .55);
+  display: grid; place-items: center; padding: 16px; backdrop-filter: blur(3px);
+}
+.db-modal-card {
+  width: min(100%, 520px); max-height: 90vh; overflow-y: auto; background: #fff;
+  border-radius: 20px; padding: 22px; box-shadow: 0 30px 70px rgba(0,0,0,.25);
+}
+.db-modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
+.db-modal-head h3 { margin: 0; color: var(--primary-dark); font-size: 1.1rem; }
+.db-modal-close { border: 0; background: var(--soft); width: 34px; height: 34px; border-radius: 9px; cursor: pointer; color: var(--primary); font-size: 1.1rem; }
+.db-modal-grid { display: grid; grid-template-columns: 1fr; gap: 13px; }
+.db-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+.db-modal-error { color: var(--danger); font-size: .82rem; font-weight: 700; margin: 10px 0 0; }
+
+/* ---------- Toast ---------- */
+.db-toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  background: var(--primary-dark); color: #fff; padding: 12px 20px; border-radius: 12px;
+  font-size: .85rem; font-weight: 700; z-index: 300; box-shadow: var(--shadow);
+  animation: db-subir .25s ease;
+}
+@keyframes db-subir { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+/* ---------- Responsive ---------- */
+@media (min-width: 600px) {
+  .db-stats { grid-template-columns: repeat(4, 1fr); }
+  .db-filters { grid-template-columns: 1.4fr 1fr 1fr; align-items: end; }
+  .db-modal-grid { grid-template-columns: 1fr 1fr; }
+  .db-modal-grid .db-field:last-child { grid-column: 1 / -1; }
+}
+
+@media (min-width: 900px) {
+  .db-table-wrap { display: block; }
+  .db-cards { display: none; }
+}
+
+
+/* ===== Capa de demostración móvil ===== */
+.demo-switch {
+  position: sticky; top: 0; z-index: 500;
+  display: flex; gap: 8px; padding: 8px 12px;
+  background: #0A355B;
+}
+.demo-switch button {
+  flex: 1; border: 0; border-radius: 10px; padding: 9px 8px;
+  font-size: .82rem; font-weight: 800; cursor: pointer;
+  background: rgba(255,255,255,.14); color: #fff;
+}
+.demo-switch button.active { background: #fff; color: #0A355B; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+.demo-note {
+  background: #EAF3FA; color: #0A355B; text-align: center;
+  font-size: .72rem; font-weight: 700; padding: 7px 12px;
+  border-bottom: 1px solid #DDE7F0;
+}
+.demo-mode .l-header,
+.demo-mode .db-topbar { top: 52px; }
+.demo-mode .db-lock { min-height: calc(100vh - 52px); }
+.demo-view[hidden] { display: none !important; }
+@media (min-width: 720px) {
+  .demo-switch { justify-content: center; }
+  .demo-switch button { flex: 0 0 220px; }
+}
+
+/* ===== Modal comercial (venta de página web) ===== */
+.sale-overlay {
+  position: fixed; inset: 0; z-index: 600;
+  background: rgba(10, 53, 91, .66); backdrop-filter: blur(5px);
+  display: grid; place-items: center; padding: 16px;
+  animation: sale-fade .25s ease;
+}
+.sale-card {
+  position: relative; width: min(100%, 440px);
+  background: #fff; border-radius: 22px; padding: 26px 24px 20px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.32); text-align: center;
+  animation: sale-up .32s ease;
+}
+.sale-close {
+  position: absolute; top: 12px; right: 12px;
+  width: 34px; height: 34px; border: 0; border-radius: 10px;
+  background: var(--soft); color: var(--primary); font-size: 1.2rem; cursor: pointer;
+}
+.sale-badge {
+  display: inline-block; font-size: .66rem; font-weight: 800; letter-spacing: 1px;
+  color: var(--accent-dark); background: rgba(16,185,129,.12);
+  padding: 5px 11px; border-radius: 50px; margin-bottom: 12px;
+}
+.sale-browser {
+  max-width: 260px; margin: 0 auto 16px;
+  border: 1px solid #DDE7F0; border-radius: 12px; overflow: hidden;
+  background: #F8FAFC; box-shadow: 0 8px 20px rgba(15,76,129,.12);
+}
+.sale-browser-bar {
+  display: flex; align-items: center; gap: 5px;
+  padding: 8px 10px; background: var(--soft); border-bottom: 1px solid #DDE7F0;
+}
+.sale-browser-bar i { width: 8px; height: 8px; border-radius: 50%; background: #C7D7E5; }
+.sale-browser-bar span {
+  margin-left: 8px; font-size: .62rem; color: var(--muted);
+  background: #fff; padding: 3px 10px; border-radius: 50px;
+}
+.sale-browser-body { padding: 14px 12px 16px; }
+.sale-browser-line { height: 7px; border-radius: 5px; background: #DBE7F1; margin: 0 auto 8px; }
+.sale-browser-line.title { width: 70%; height: 10px; background: var(--primary); opacity: .75; }
+.sale-browser-line.short { width: 55%; }
+.sale-browser-line.accent { width: 40%; background: var(--accent); opacity: .55; }
+.sale-card h2 { font-size: 1.32rem; color: var(--primary-dark); margin: 0 0 10px; }
+.sale-card > p { color: var(--muted); font-size: .9rem; margin: 0 0 18px; }
+.sale-actions { display: grid; }
+.sale-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px 16px; border-radius: 12px; font-weight: 800; font-size: .9rem;
+}
+.sale-btn-wa { background: #25D366; color: #fff; box-shadow: 0 10px 22px rgba(37,211,102,.28); }
+.sale-foot {
+  font-size: .76rem !important; margin: 16px 0 0 !important;
+  padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted) !important;
+}
+.sale-foot a { color: var(--primary); font-weight: 800; }
+.sale-foot a + a { margin-left: 12px; }
+@keyframes sale-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sale-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .sale-overlay, .sale-card { animation: none !important; }
+}
+
+  </style>
+</head>
+<body class="demo-mode">
+
+  <div class="demo-switch" role="tablist" aria-label="Cambiar vista">
+    <button type="button" id="swCliente" role="tab" aria-selected="true" class="active">Vista Cliente (Landing)</button>
+    <button type="button" id="swRecepcion" role="tab" aria-selected="false">Vista Recepción (Dashboard)</button>
+  </div>
+  <div class="demo-note">Modo demostración offline · Los datos se guardan en este dispositivo · PIN de recepción: 1234</div>
+
+  <section class="demo-view" id="view-cliente" aria-label="Vista cliente"><!-- ================= HEADER ================= -->
+  <header class="l-header" id="inicio">
+    <div class="l-container l-header-inner">
+      <a href="#inicio" class="l-logo" aria-label="Grupo Medilab, inicio">
+        <span class="l-logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l2-6 4 12 2-6h6" />
+          </svg>
+        </span>
+        <span class="l-logo-text">Grupo Medilab<small>Centro médico y laboratorio</small></span>
+      </a>
+
+      <nav class="l-nav" id="l-nav" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#faq">Preguntas frecuentes</a>
+        <a href="#agendar">Agendar cita</a>
+        <a href="#ubicacion">Ubicación</a>
+      </nav>
+
+      <a href="#agendar" class="l-btn l-btn-primary l-btn-sm l-header-cta">Agendar cita</a>
+
+      <button class="l-menu-btn" id="l-menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="l-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="l-hero">
+      <div class="l-container l-hero-grid">
+        <div>
+          <span class="l-badge"><i></i> Atención cercana, resultados confiables</span>
+          <h1>Tu salud, <span>en buenas manos.</span></h1>
+          <p>
+            En <strong>Grupo Medilab</strong> unimos laboratorio clínico, imagenología y consultas médicas
+            en un solo lugar. Sin largas esperas y con atención personalizada en Tocuyito, Carabobo.
+          </p>
+          <div class="l-hero-actions">
+            <a href="#agendar" class="l-btn l-btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
+              Agendar Cita
+            </a>
+            <a href="https://maps.google.com/?q=Tocuyito+Carabobo" target="_blank" rel="noopener" class="l-btn l-btn-ghost">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              Cómo llegar
+            </a>
+            <a id="l-waHero" href="https://wa.me/584121466586" target="_blank" rel="noopener" class="l-btn l-btn-accent">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.5 2 2 6.48 2 11.98c0 1.76.46 3.48 1.34 5L2 22l5.16-1.35a10 10 0 0 0 4.88 1.25h.01c5.53 0 10.03-4.48 10.03-9.98C22.08 6.48 17.57 2 12.04 2zm0 18.23a8.3 8.3 0 0 1-4.23-1.16l-.3-.18-3.06.8.82-2.98-.2-.31a8.24 8.24 0 0 1-1.27-4.41c0-4.56 3.72-8.26 8.29-8.26 4.57 0 8.28 3.7 8.28 8.26 0 4.57-3.71 8.24-8.33 8.24z"/></svg>
+              WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="l-hero-card">
+          <div class="l-hero-card-top">
+            <span class="l-hero-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <span><strong>Horario de atención</strong><small>Lunes a Sábado · 7:00 AM a 5:00 PM</small></span>
+          </div>
+          <div class="l-hero-facts">
+            <div class="l-fact"><b>✓</b><span><strong>Resultados rápidos</strong>Laboratorio e imágenes el mismo día.</span></div>
+            <div class="l-fact"><b>✓</b><span><strong>Cita previa</strong>Elige tu área, fecha y turno en 30 segundos.</span></div>
+            <div class="l-fact"><b>✓</b><span><strong>Ubicación céntrica</strong>C.C. Guataparo, Casco Central de Tocuyito.</span></div>
+            <div class="l-fact"><b>✓</b><span><strong>Atención por WhatsApp</strong>Confirmamos tu cita y te avisamos cuando esté listo.</span></div>
+          </div>
+          <span class="l-float-note">📍 Tocuyito, Carabobo</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICIOS ================= -->
+    <section class="l-section l-services" id="servicios">
+      <div class="l-container">
+        <div class="l-heading l-center">
+          <span class="l-eyebrow">Nuestros servicios</span>
+          <h2 class="l-h2">Todo lo que necesitas, en un solo lugar</h2>
+          <p class="l-lead">Áreas médicas coordinadas para darte una respuesta rápida y confiable.</p>
+        </div>
+
+        <div class="l-grid-3">
+          <article class="l-service">
+            <span class="l-service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/></svg>
+            </span>
+            <h3>Laboratorio Clínico</h3>
+            <p>Exámenes de rutina y perfiles especiales con resultados claros y entrega rápida.</p>
+            <a href="https://wa.me/584121466586" data-servicio-wa="Laboratorio Clínico" target="_blank" rel="noopener" class="l-btn l-btn-primary l-btn-sm">Consultar por WhatsApp →</a>
+          </article>
+
+          <article class="l-service">
+            <span class="l-service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h5M8 17h3"/><circle cx="17" cy="15" r="2"/></svg>
+            </span>
+            <h3>Rayos X e Imagenología</h3>
+            <p>Estudios digitales con entrega rápida e informe interpretado por especialistas.</p>
+            <a href="https://wa.me/584121466586" data-servicio-wa="Rayos X e Imagenología" target="_blank" rel="noopener" class="l-btn l-btn-primary l-btn-sm">Consultar por WhatsApp →</a>
+          </article>
+
+          <article class="l-service">
+            <span class="l-service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </span>
+            <h3>Consultas Médicas</h3>
+            <p>Medicina general y especialidades con tiempo para escucharte y explicarte.</p>
+            <a href="https://wa.me/584121466586" data-servicio-wa="Consultas Médicas" target="_blank" rel="noopener" class="l-btn l-btn-primary l-btn-sm">Consultar por WhatsApp →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="l-section" id="faq">
+      <div class="l-container">
+        <div class="l-heading l-center">
+          <span class="l-eyebrow">Preguntas frecuentes</span>
+          <h2 class="l-h2">Resolvemos tus dudas antes de venir</h2>
+          <p class="l-lead">Así evitamos que llames a recepción por lo mismo de siempre.</p>
+        </div>
+
+        <div class="l-faq-wrap">
+          <div class="l-faq">
+            <details open>
+              <summary>¿Qué preparación o ayuno necesito para mis exámenes?</summary>
+              <p>Depende del estudio. Para perfiles sanguíneos, glucosa y lipograma recomendamos ayuno de 8 a 12 horas. Los exámenes de orina y radiografías no requieren ayuno. Si traes una orden médica, indícalo al agendar y te confirmaremos la preparación exacta por WhatsApp.</p>
+            </details>
+            <details>
+              <summary>¿En cuánto tiempo entregan los resultados?</summary>
+              <p>Exámenes de laboratorio: entre 4 y 6 horas hábiles. Imagenología: el mismo día. Consultas médicas: entregamos el informe al finalizar la visita. Te avisamos por WhatsApp en cuanto estén listos.</p>
+            </details>
+            <details>
+              <summary>¿Atienden por orden de llegada o con cita previa?</summary>
+              <p>Trabajamos con cita previa para garantizar tu turno y reducir la espera. Puedes agendar desde el formulario de esta página o escribirnos directamente por WhatsApp. Las urgencias se atienden según disponibilidad.</p>
+            </details>
+            <details>
+              <summary>¿Dónde están ubicados exactamente y cuál es su horario?</summary>
+              <p>Estamos en C.C. Guataparo, Casco Central de Tocuyito, Carabobo. Atendemos de lunes a sábado de 7:00 AM a 5:00 PM. Usa el botón «Cómo llegar» para abrir la ruta en Google Maps.</p>
+            </details>
+          </div>
+
+          <aside>
+            <h3>¿No encontraste tu respuesta?</h3>
+            <p>Escríbenos y te respondemos en menos de una hora en horario hábil.</p>
+            <a href="https://wa.me/584121466586?text=Hola%20Grupo%20Medilab%2C%20tengo%20una%20pregunta" target="_blank" rel="noopener" class="l-btn l-btn-sm">Escribir a recepción</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= AGENDAMIENTO ================= -->
+    <section class="l-section l-booking" id="agendar">
+      <div class="l-container">
+        <div class="l-heading l-center">
+          <span class="l-eyebrow">Agendamiento</span>
+          <h2 class="l-h2">Reserva tu cita en menos de un minuto</h2>
+          <p class="l-lead">Sin pagos en línea. Solo elige el área, la fecha y tu turno.</p>
+        </div>
+
+        <div class="l-booking-grid">
+          <div class="l-form-card">
+            <form id="l-form" novalidate>
+              <div class="l-form-grid">
+                <div class="l-field">
+                  <label for="l-nombre">Nombre completo *</label>
+                  <input id="l-nombre" name="cliente_nombre" type="text" maxlength="120" placeholder="Ej. Ana María Pérez" required />
+                </div>
+                <div class="l-field">
+                  <label for="l-contacto">Cédula o WhatsApp *</label>
+                  <input id="l-contacto" name="contacto" type="text" maxlength="60" placeholder="Ej. 584121234567" required />
+                </div>
+                <div class="l-field">
+                  <label for="l-servicio">Servicio / Área *</label>
+                  <select id="l-servicio" name="servicio_area" required>
+                    <option value="">Selecciona un área</option>
+                    <option value="Laboratorio Clínico">Laboratorio Clínico</option>
+                    <option value="Rayos X e Imagenología">Rayos X e Imagenología</option>
+                    <option value="Consultas Médicas">Consultas Médicas</option>
+                  </select>
+                </div>
+                <div class="l-field">
+                  <label for="l-fecha">Fecha preferida *</label>
+                  <input id="l-fecha" name="fecha_cita" type="date" required />
+                </div>
+                <div class="l-field">
+                  <label for="l-turno">Turno *</label>
+                  <select id="l-turno" name="turno" required>
+                    <option value="Mañana">Mañana (7:00 AM – 12:00 PM)</option>
+                    <option value="Tarde">Tarde (12:00 PM – 5:00 PM)</option>
+                  </select>
+                </div>
+                <div class="l-field">
+                  <label for="l-motivo">Motivo breve</label>
+                  <textarea id="l-motivo" name="motivo" maxlength="255" placeholder="Ej. Examen de glucosa y control general"></textarea>
+                </div>
+              </div>
+
+              <p class="l-form-note" style="margin:14px 0">* Campos obligatorios. Tu cita quedará <strong>pendiente</strong> hasta que recepción la confirme.</p>
+              <p class="l-error" id="l-error" style="display:none"></p>
+              <button type="submit" class="l-btn l-btn-primary l-btn-block">Guardar mi cita</button>
+            </form>
+
+            <div class="l-receipt" id="l-receipt" role="status" aria-live="polite">
+              <div class="l-receipt-head">
+                <span class="l-receipt-check">✓</span>
+                <span><strong>¡Cita registrada!</strong><small>Guarda este comprobante</small></span>
+              </div>
+              <div class="l-receipt-folio" id="l-r-folio">MED-0000</div>
+              <dl class="l-receipt-dl">
+                <dt>Nombre</dt><dd id="l-r-nombre">—</dd>
+                <dt>Contacto</dt><dd id="l-r-contacto">—</dd>
+                <dt>Área</dt><dd id="l-r-servicio">—</dd>
+                <dt>Fecha</dt><dd id="l-r-fecha">—</dd>
+                <dt>Turno</dt><dd id="l-r-turno">—</dd>
+                <dt>Estado</dt><dd id="l-r-estado">—</dd>
+              </dl>
+              <a id="l-r-wa" href="https://wa.me/584121466586" target="_blank" rel="noopener" class="l-btn l-btn-block">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.5 2 2 6.48 2 11.98c0 1.76.46 3.48 1.34 5L2 22l5.16-1.35a10 10 0 0 0 4.88 1.25h.01c5.53 0 10.03-4.48 10.03-9.98C22.08 6.48 17.57 2 12.04 2zm0 18.23a8.3 8.3 0 0 1-4.23-1.16l-.3-.18-3.06.8.82-2.98-.2-.31a8.24 8.24 0 0 1-1.27-4.41c0-4.56 3.72-8.26 8.29-8.26 4.57 0 8.28 3.7 8.28 8.26 0 4.57-3.71 8.24-8.33 8.24z"/></svg>
+                Enviar confirmación por WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div class="l-booking-info">
+            <div class="l-info-box">
+              <h3>Datos de contacto</h3>
+              <p><strong>WhatsApp:</strong> +58 412 146 6586<br /><strong>Horario:</strong> Lunes a Sábado de 7:00 AM a 5:00 PM</p>
+            </div>
+            <div class="l-info-box">
+              <h3>¿Prefieres hablar con nosotros?</h3>
+              <p>Recepción te confirma la cita y te recuerda la preparación necesaria según tu examen.</p>
+              <a href="https://wa.me/584121466586?text=Hola%20Grupo%20Medilab%2C%20prefiero%20agendar%20por%20WhatsApp" target="_blank" rel="noopener" class="l-btn l-btn-accent l-btn-sm" style="margin-top:14px">Abrir WhatsApp</a>
+            </div>
+            <div class="l-info-box">
+              <h3>Sin pagos en línea</h3>
+              <p>El pago se realiza al recibir la atención. No solicitamos tarjetas ni depósitos previos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= UBICACIÓN ================= -->
+    <section class="l-section l-location" id="ubicacion">
+      <div class="l-container">
+        <div class="l-heading l-center">
+          <span class="l-eyebrow">Estamos cerca de ti</span>
+          <h2 class="l-h2">En el corazón de Tocuyito</h2>
+          <p class="l-lead">C.C. Guataparo, Casco Central de Tocuyito, Carabobo.</p>
+        </div>
+        <a class="l-map-card" href="https://maps.google.com/?q=Tocuyito+Carabobo" target="_blank" rel="noopener">
+          <div class="l-map-visual">
+            <div>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <strong>Grupo Medilab</strong>
+              <small>C.C. Guataparo · Casco Central de Tocuyito</small>
+            </div>
+          </div>
+          <div class="l-map-card-footer"><span>Abrir ruta en Google Maps</span><span>↗</span></div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="l-footer">
+    <div class="l-container l-footer-grid">
+      <div>
+        <a href="#inicio" class="l-logo">
+          <span class="l-logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></span>
+          <span class="l-logo-text">Grupo Medilab<small>Centro médico y laboratorio</small></span>
+        </a>
+        <p>Centro Médico y Laboratorio Clínico · Tocuyito, Carabobo.<br />Lunes a Sábado de 7:00 AM a 5:00 PM.</p>
+      </div>
+      <div>
+        <div class="l-footer-links">
+          <a href="#servicios">Servicios</a>
+          <a href="#faq">Preguntas frecuentes</a>
+          <a href="#agendar">Agendar cita</a>
+          <a href="#ubicacion">Cómo llegar</a>
+          <a href="https://wa.me/584121466586" target="_blank" rel="noopener">WhatsApp: +58 412 146 6586</a>
+        </div>
+      </div>
+      <div class="l-footer-bottom" style="grid-column:1/-1">© <span id="l-year"></span> Grupo Medilab. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+  <a class="l-wa-float" href="https://wa.me/584121437381" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.5 2 2 6.48 2 11.98c0 1.76.46 3.48 1.34 5L2 22l5.16-1.35a10 10 0 0 0 4.88 1.25h.01c5.53 0 10.03-4.48 10.03-9.98C22.08 6.48 17.57 2 12.04 2zm0 18.23a8.3 8.3 0 0 1-4.23-1.16l-.3-.18-3.06.8.82-2.98-.2-.31a8.24 8.24 0 0 1-1.27-4.41c0-4.56 3.72-8.26 8.29-8.26 4.57 0 8.28 3.7 8.28 8.26 0 4.57-3.71 8.24-8.33 8.24z"/></svg>
+    <div>
+      contactar desarrollador
+    </div>
+  </a>
+  </section>
+  <section class="demo-view" id="view-recepcion" aria-label="Vista recepción" hidden><!-- ================= BLOQUEO POR PIN ================= -->
+  <section class="db-lock" id="db-lock">
+    <div class="db-lock-card">
+      <div class="db-lock-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.4"/>
+        </svg>
+      </div>
+      <h1>Panel de recepción</h1>
+      <p>Grupo Medilab · Área privada</p>
+      <label for="db-pin">Ingresa el PIN de acceso</label>
+      <input type="password" id="db-pin" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off" />
+      <p class="db-lock-error" id="db-lockError" role="alert"></p>
+      <button type="button" class="db-btn db-btn-primary" id="db-unlock" style="width:100%;margin-top:14px">Entrar al panel</button>
+      <p class="db-lock-hint">Presiona Enter para ingresar</p>
+    </div>
+  </section>
+
+  <!-- ================= DASHBOARD ================= -->
+  <section class="db-app" id="db-app" hidden>
+    <header class="db-topbar">
+      <div class="db-topbar-inner">
+        <div class="db-brand">
+          <span class="db-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>
+          </span>
+          <span class="db-brand-text"><strong>Grupo Medilab</strong><small>Recepción de citas</small></span>
+        </div>
+        <div class="db-topbar-actions">
+          <span class="db-mode demo" id="db-mode">● Modo demo offline</span>
+          <button type="button" class="db-btn db-btn-ghost db-btn-sm" id="db-logout">Salir</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="db-main">
+      <div class="db-page-head">
+        <div>
+          <h2>Gestión de citas</h2>
+          <p>Consulta, confirma y contacta a tus pacientes desde un solo lugar.</p>
+        </div>
+      </div>
+
+      <!-- Resumen -->
+      <div class="db-stats">
+        <div class="db-stat">
+          <div class="db-stat-top"><span class="db-stat-label">Total de citas</span><span class="db-stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></span></div>
+          <div class="db-stat-value" id="db-total">0</div>
+        </div>
+        <div class="db-stat pendientes">
+          <div class="db-stat-top"><span class="db-stat-label">Pendientes</span><span class="db-stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
+          <div class="db-stat-value" id="db-pendientes">0</div>
+        </div>
+        <div class="db-stat confirmadas">
+          <div class="db-stat-top"><span class="db-stat-label">Confirmadas</span><span class="db-stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></span></div>
+          <div class="db-stat-value" id="db-confirmadas">0</div>
+        </div>
+        <div class="db-stat atendidas">
+          <div class="db-stat-top"><span class="db-stat-label">Atendidas</span><span class="db-stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4 12 14l-3-3"/></svg></span></div>
+          <div class="db-stat-value" id="db-atendidas">0</div>
+        </div>
+      </div>
+
+      <div class="db-panel">
+        <!-- Filtros -->
+        <div class="db-filters">
+          <div class="db-field">
+            <label for="db-buscar">Buscar</label>
+            <input type="search" id="db-buscar" placeholder="Nombre, contacto o motivo…" />
+          </div>
+          <div class="db-field">
+            <label for="db-area">Servicio / Área</label>
+            <select id="db-area">
+              <option value="">Todas las áreas</option>
+              <option value="Laboratorio Clínico">Laboratorio Clínico</option>
+              <option value="Rayos X e Imagenología">Rayos X e Imagenología</option>
+              <option value="Consultas Médicas">Consultas Médicas</option>
+            </select>
+          </div>
+          <div class="db-field">
+            <label for="db-estado">Estado</label>
+            <select id="db-estado">
+              <option value="">Todos los estados</option>
+              <option value="pendiente">Pendiente</option>
+              <option value="confirmada">Confirmada</option>
+              <option value="atendida">Atendida</option>
+              <option value="cancelada">Cancelada</option>
+            </select>
+          </div>
+          <div class="db-filters-actions">
+            <button type="button" class="db-btn db-btn-ghost db-btn-sm" id="db-limpiar">Limpiar filtros</button>
+          </div>
+        </div>
+
+        <!-- Barra de acciones -->
+        <div class="db-toolbar">
+          <strong id="db-count">0 citas</strong>
+          <div class="db-toolbar-actions">
+            <button type="button" class="db-btn db-btn-ghost" id="db-exportar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+              Exportar CSV
+            </button>
+            <button type="button" class="db-btn db-btn-primary" id="db-nueva">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+              + Nueva Cita Manual
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabla (escritorio) -->
+        <div class="db-table-wrap">
+          <table class="db-table">
+            <thead>
+              <tr>
+                <th>Paciente</th>
+                <th>Contacto</th>
+                <th>Área</th>
+                <th>Fecha / Turno</th>
+                <th>Motivo</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="db-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- Tarjetas (móvil) -->
+        <div class="db-cards" id="db-cards"></div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ================= MODAL: NUEVA CITA ================= -->
+  <div class="db-modal" id="db-modal" hidden>
+    <div class="db-modal-card" role="dialog" aria-modal="true" aria-labelledby="db-modalTitle">
+      <div class="db-modal-head">
+        <h3 id="db-modalTitle">Nueva cita manual</h3>
+        <button type="button" class="db-modal-close" id="db-cancelar" aria-label="Cerrar">×</button>
+      </div>
+      <form id="db-modalForm" novalidate>
+        <div class="db-modal-grid">
+          <div class="db-field">
+            <label for="db-m-nombre">Nombre completo *</label>
+            <input id="db-m-nombre" type="text" maxlength="120" required placeholder="Ej. Pedro López" />
+          </div>
+          <div class="db-field">
+            <label for="db-m-contacto">Cédula o WhatsApp *</label>
+            <input id="db-m-contacto" type="text" maxlength="60" required placeholder="Ej. 584121234567" />
+          </div>
+          <div class="db-field">
+            <label for="db-m-servicio">Servicio / Área *</label>
+            <select id="db-m-servicio" required>
+              <option value="">Selecciona un área</option>
+              <option value="Laboratorio Clínico">Laboratorio Clínico</option>
+              <option value="Rayos X e Imagenología">Rayos X e Imagenología</option>
+              <option value="Consultas Médicas">Consultas Médicas</option>
+            </select>
+          </div>
+          <div class="db-field">
+            <label for="db-m-fecha">Fecha *</label>
+            <input id="db-m-fecha" type="date" required />
+          </div>
+          <div class="db-field">
+            <label for="db-m-turno">Turno *</label>
+            <select id="db-m-turno" required>
+              <option value="Mañana">Mañana</option>
+              <option value="Tarde">Tarde</option>
+            </select>
+          </div>
+          <div class="db-field">
+            <label for="db-m-motivo">Motivo breve</label>
+            <textarea id="db-m-motivo" maxlength="255" rows="2" placeholder="Motivo de la cita"></textarea>
+          </div>
+        </div>
+        <p class="db-modal-error" id="db-m-error" role="alert"></p>
+        <div class="db-modal-actions">
+          <button type="button" class="db-btn db-btn-ghost" id="db-cancelar2">Cancelar</button>
+          <button type="submit" class="db-btn db-btn-primary" id="db-guardar">Guardar cita</button>
+        </div>
+      </form>
+    </div>
+  </div></section>
+
+  <!-- ===== Modal comercial de venta ===== -->
+  <div class="sale-overlay" id="saleOverlay" hidden>
+    <div class="sale-card" role="dialog" aria-modal="true" aria-labelledby="saleTitle">
+      <button type="button" class="sale-close" id="saleClose" aria-label="Cerrar">×</button>
+      <span class="sale-badge">DEMO DE PÁGINA WEB · LISTA PARA VENDER</span>
+
+      <div class="sale-browser" aria-hidden="true">
+        <div class="sale-browser-bar"><i></i><i></i><i></i><span>tusitio.com</span></div>
+        <div class="sale-browser-body">
+          <div class="sale-browser-line title"></div>
+          <div class="sale-browser-line"></div>
+          <div class="sale-browser-line short"></div>
+          <div class="sale-browser-line accent"></div>
+        </div>
+      </div>
+
+      <h2 id="saleTitle">¿Te gustó esta página web?</h2>
+      <p>
+        es un <strong>sitio web profesional</strong> con landing, formulario de citas,
+        WhatsApp y panel privado. Se ve bien en celular, tablet y computadora.
+        Lo entrego con tu logo, datos reales y los cambios que pidas. 
+        <br>
+        <span>
+          Ajustados a tu presupuesto
+        </span> 
+      </p>
+      <div class="sale-actions">
+        <a class="sale-btn sale-btn-wa" href="https://wa.me/584121437381?text=Hola%2C%20me%20gust%C3%B3%20la%20demo%20de%20la%20p%C3%A1gina%20web.%20Quiero%20comprarla%20y%20pedir%20modificaciones." target="_blank" rel="noopener">
+          Comprar la página web y pedir modificaciones
+        </a>
+      </div>
+      <p class="sale-foot">
+        ¿El botón no abre? Escríbeme o llámame:<br />
+        <a href="mailto:eiderth129@gmail.com?subject=Quiero%20comprar%20y%20modificar%20la%20demo%20web">eiderth129@gmail.com</a>
+        <a href="tel:+584121437381">+58 412 143 73 81</a>
+      </p>
+    </div>
+  </div>
+
+
+  <script>window.DEMO_OFFLINE = true;</script>
+  <script>
+/**
+ * ============================================================
+ * Adaptador dual de datos — Grupo Medilab
+ * ------------------------------------------------------------
+ * Intenta usar api/citas.php (PHP/MySQL). Si no está disponible
+ * (por ejemplo al abrir el HTML directo desde el celular),
+ * cambia automáticamente a localStorage sin lanzar errores.
+ *
+ * La landing y el dashboard consumen SOLO este módulo.
+ * ============================================================
+ */
+(function (global) {
+  'use strict';
+
+  var KEY = 'registros_citas_demo';
+  var ESTADOS = ['pendiente', 'confirmada', 'atendida', 'cancelada'];
+
+  var CONFIG = {
+    nombre: 'Grupo Medilab',
+    rubro: 'Centro Médico y Laboratorio Clínico',
+    direccion: 'C.C. Guataparo, Casco Central de Tocuyito, Carabobo',
+    maps: 'https://maps.google.com/?q=Tocuyito+Carabobo',
+    whatsapp: '584121466586',
+    horario: 'Lunes a Sábado de 7:00 AM a 5:00 PM',
+    pin: '1234',
+    db: 'sistema_citas_db',
+    servicios: [
+      'Laboratorio Clínico',
+      'Rayos X e Imagenología',
+      'Consultas Médicas'
+    ]
+  };
+
+  var API = (function () {
+    var p = (global.location && global.location.pathname) ? global.location.pathname : '';
+    return p.indexOf('/dashboard/') !== -1 ? '../api/citas.php' : 'api/citas.php';
+  })();
+
+  function demoRecords() {
+    return [
+      {
+        id: 1,
+        cliente_nombre: 'María González',
+        contacto: '584126551234',
+        servicio_area: 'Laboratorio Clínico',
+        fecha_cita: '2026-11-28',
+        turno: 'Mañana',
+        motivo: 'Perfil hemático completo y glucosa',
+        estado: 'pendiente',
+        creado_en: '2026-11-27T08:15:00'
+      },
+      {
+        id: 2,
+        cliente_nombre: 'Carlos Ramos',
+        contacto: '584149882210',
+        servicio_area: 'Rayos X e Imagenología',
+        fecha_cita: '2026-11-28',
+        turno: 'Tarde',
+        motivo: 'Radiografía de tórax (orden médica)',
+        estado: 'confirmada',
+        creado_en: '2026-11-27T09:40:00'
+      },
+      {
+        id: 3,
+        cliente_nombre: 'Yusmary Pérez',
+        contacto: '584127445901',
+        servicio_area: 'Consultas Médicas',
+        fecha_cita: '2026-11-30',
+        turno: 'Mañana',
+        motivo: 'Control de presión arterial',
+        estado: 'atendida',
+        creado_en: '2026-11-26T16:05:00'
+      },
+      {
+        id: 4,
+        cliente_nombre: 'Javier Moreno',
+        contacto: '584161223344',
+        servicio_area: 'Laboratorio Clínico',
+        fecha_cita: '2026-12-01',
+        turno: 'Mañana',
+        motivo: 'Lipograma y examen general de orina',
+        estado: 'pendiente',
+        creado_en: '2026-11-27T11:20:00'
+      }
+    ];
+  }
+
+  function norm(r) {
+    r = r || {};
+    var estado = String(r.estado || 'pendiente');
+    var turno = String(r.turno || 'Mañana').trim();
+    if (turno === 'Manana' || turno === 'manana') turno = 'Mañana';
+    if (turno.toLowerCase() === 'tarde') turno = 'Tarde';
+    return {
+      id: Number(r.id) || 0,
+      cliente_nombre: String(r.cliente_nombre || '').trim(),
+      contacto: String(r.contacto || '').trim(),
+      servicio_area: String(r.servicio_area || '').trim(),
+      fecha_cita: String(r.fecha_cita || '').trim(),
+      turno: turno,
+      motivo: String(r.motivo || '').trim(),
+      estado: ESTADOS.indexOf(estado) !== -1 ? estado : 'pendiente',
+      creado_en: String(r.creado_en || new Date().toISOString())
+    };
+  }
+
+  function readLocal() {
+    try {
+      var raw = global.localStorage.getItem(KEY);
+      if (!raw) {
+        var iniciales = demoRecords();
+        global.localStorage.setItem(KEY, JSON.stringify(iniciales));
+        return iniciales.map(norm);
+      }
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) throw new Error('formato inválido');
+      return arr.map(norm);
+    } catch (e) {
+      try {
+        var respaldo = demoRecords();
+        global.localStorage.setItem(KEY, JSON.stringify(respaldo));
+        return respaldo.map(norm);
+      } catch (e2) {
+        return demoRecords().map(norm);
+      }
+    }
+  }
+
+  function writeLocal(arr) {
+    try {
+      global.localStorage.setItem(KEY, JSON.stringify(arr.map(norm)));
+    } catch (e) {
+      /* almacenamiento no disponible: seguimos en memoria */
+    }
+  }
+
+  function nextId(arr) {
+    return arr.reduce(function (max, r) {
+      return Math.max(max, Number(r.id) || 0);
+    }, 0) + 1;
+  }
+
+  function ordenar(arr) {
+    return arr.slice().sort(function (a, b) {
+      if (a.fecha_cita < b.fecha_cita) return -1;
+      if (a.fecha_cita > b.fecha_cita) return 1;
+      return (Number(b.id) || 0) - (Number(a.id) || 0);
+    });
+  }
+
+  function filtrar(arr, f) {
+    f = f || {};
+    var q = String(f.buscar || '').toLowerCase().trim();
+    var encontrados = arr.filter(function (r) {
+      if (f.servicio_area && r.servicio_area !== f.servicio_area) return false;
+      if (f.estado && r.estado !== f.estado) return false;
+      if (q) {
+        var texto = [r.cliente_nombre, r.contacto, r.motivo].join(' ').toLowerCase();
+        if (texto.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+    return ordenar(encontrados);
+  }
+
+  function validar(c) {
+    c = c || {};
+    var errores = [];
+    var nombre = String(c.cliente_nombre || '').trim();
+    var contacto = String(c.contacto || '').trim();
+    var area = String(c.servicio_area || '').trim();
+    var fecha = String(c.fecha_cita || '').trim();
+    var turno = String(c.turno || '').trim();
+    var motivo = String(c.motivo || '').trim();
+
+    if (turno === 'Manana' || turno === 'manana') turno = 'Mañana';
+    if (turno.toLowerCase() === 'tarde') turno = 'Tarde';
+
+    if (!nombre) errores.push('El nombre completo es obligatorio.');
+    else if (nombre.length > 120) errores.push('El nombre no puede superar 120 caracteres.');
+
+    if (!contacto) errores.push('La cédula o WhatsApp es obligatoria.');
+    else if (contacto.length > 60) errores.push('El contacto no puede superar 60 caracteres.');
+
+    if (!area) errores.push('Selecciona un servicio/área.');
+    else if (area.length > 80) errores.push('El área no puede superar 80 caracteres.');
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) errores.push('Selecciona una fecha válida.');
+
+    if (['Mañana', 'Tarde'].indexOf(turno) === -1) errores.push('Selecciona un turno válido.');
+
+    if (motivo.length > 255) errores.push('El motivo debe tener máximo 255 caracteres.');
+
+    return {
+      ok: errores.length === 0,
+      errores: errores,
+      value: {
+        cliente_nombre: nombre,
+        contacto: contacto,
+        servicio_area: area,
+        fecha_cita: fecha,
+        turno: turno,
+        motivo: motivo,
+        estado: 'pendiente'
+      }
+    };
+  }
+
+  function query(f) {
+    var partes = [];
+    if (f.servicio_area) partes.push('servicio_area=' + encodeURIComponent(f.servicio_area));
+    if (f.estado) partes.push('estado=' + encodeURIComponent(f.estado));
+    if (f.buscar) partes.push('buscar=' + encodeURIComponent(f.buscar));
+    return partes.join('&');
+  }
+
+  function safeFetch(url, opciones, timeout) {
+    opciones = opciones || {};
+    timeout = timeout || 2200;
+
+    if (typeof global.AbortController !== 'undefined') {
+      var control = new global.AbortController();
+      opciones.signal = control.signal;
+      var temporizador = setTimeout(function () { control.abort(); }, timeout);
+      return global.fetch(url, opciones)
+        .then(function (res) {
+          clearTimeout(temporizador);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .catch(function (err) {
+          clearTimeout(temporizador);
+          throw err;
+        });
+    }
+
+    return global.fetch(url, opciones).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    });
+  }
+
+  function sincronizarUno(registro) {
+    var arr = readLocal();
+    var indice = -1;
+    arr.forEach(function (r, i) {
+      if (Number(r.id) === Number(registro.id)) indice = i;
+    });
+    if (indice >= 0) arr[indice] = registro;
+    else arr.push(registro);
+    writeLocal(arr);
+  }
+
+  var modo = 'demo';
+  var initPromise = null;
+
+  var Adapter = {
+    KEY: KEY,
+    ESTADOS: ESTADOS,
+    config: CONFIG,
+
+    get modo() { return modo; },
+    get api() { return API; },
+
+    /** Inicializa silenciosamente y devuelve siempre el adaptador. */
+    init: function () {
+      if (initPromise) return initPromise;
+
+      initPromise = new Promise(function (resolve) {
+        var usarDemo = function () {
+          modo = 'demo';
+          resolve(Adapter);
+        };
+
+        var esArchivo = /^file:/.test((global.location && global.location.protocol) || '');
+        if (global.DEMO_OFFLINE === true || typeof global.fetch !== 'function' || esArchivo) {
+          usarDemo();
+          return;
+        }
+
+        safeFetch(API, { headers: { Accept: 'application/json' }, cache: 'no-store' }, 1600)
+          .then(function (json) {
+            if (!json || json.ok === false || !Array.isArray(json.data)) throw new Error('respuesta inválida');
+            modo = 'mysql';
+            writeLocal(json.data.map(norm));
+            resolve(Adapter);
+          })
+          .catch(usarDemo);
+      });
+
+      return initPromise;
+    },
+
+    /** Lista citas aplicando filtros opcionales. */
+    listar: function (filtros) {
+      filtros = filtros || {};
+      if (modo !== 'mysql') return Promise.resolve(filtrar(readLocal(), filtros));
+
+      return safeFetch(API + '?' + query(filtros), {
+        headers: { Accept: 'application/json' },
+        cache: 'no-store'
+      }, 2500)
+        .then(function (json) {
+          if (!json || json.ok === false || !Array.isArray(json.data)) throw new Error('respuesta inválida');
+          var datos = json.data.map(norm);
+          writeLocal(datos);
+          return filtrar(datos, filtros);
+        })
+        .catch(function () {
+          modo = 'demo';
+          return filtrar(readLocal(), filtros);
+        });
+    },
+
+    /** Crea una cita nueva (siempre queda pendiente). */
+    crear: function (cita) {
+      var validacion = validar(cita);
+      if (!validacion.ok) return Promise.reject({ errores: validacion.errores });
+      var nueva = validacion.value;
+
+      function crearLocal() {
+        var arr = readLocal();
+        nueva.id = nextId(arr);
+        nueva.creado_en = new Date().toISOString();
+        arr.push(nueva);
+        writeLocal(arr);
+        return norm(nueva);
+      }
+
+      if (modo !== 'mysql') return Promise.resolve(crearLocal());
+
+      return safeFetch(API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(nueva)
+      }, 2500)
+        .then(function (json) {
+          if (!json || json.ok === false || !json.data) throw new Error('respuesta inválida');
+          var creada = norm(json.data);
+          sincronizarUno(creada);
+          return creada;
+        })
+        .catch(function () {
+          modo = 'demo';
+          return crearLocal();
+        });
+    },
+
+    /** Cambia el estado de una cita por id. */
+    actualizarEstado: function (id, estado) {
+      var ident = Number(id) || 0;
+      if (ESTADOS.indexOf(estado) === -1) {
+        return Promise.reject({ errores: ['Estado no válido.'] });
+      }
+
+      function actualizarLocal() {
+        var arr = readLocal();
+        var encontrada = null;
+        arr.forEach(function (r) {
+          if (Number(r.id) === ident) {
+            r.estado = estado;
+            encontrada = norm(r);
+          }
+        });
+        if (!encontrada) throw new Error('Cita no encontrada');
+        writeLocal(arr);
+        return encontrada;
+      }
+
+      if (modo !== 'mysql') {
+        try { return Promise.resolve(actualizarLocal()); }
+        catch (e) { return Promise.reject({ errores: [e.message] }); }
+      }
+
+      return safeFetch(API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ accion: 'actualizar_estado', id: ident, estado: estado })
+      }, 2500)
+        .then(function (json) {
+          if (!json || json.ok === false || !json.data) throw new Error('respuesta inválida');
+          var actualizada = norm(json.data);
+          sincronizarUno(actualizada);
+          return actualizada;
+        })
+        .catch(function () {
+          modo = 'demo';
+          try { return actualizarLocal(); }
+          catch (e) { throw e; }
+        });
+    },
+
+    /** Normaliza un número venezolano para wa.me */
+    numeroWa: function (contacto) {
+      var d = String(contacto || '').replace(/\D/g, '');
+      if (d.charAt(0) === '0') d = '58' + d.substring(1);
+      if (d.length === 10) d = '58' + d;
+      return d || CONFIG.whatsapp;
+    },
+
+    /** Construye un enlace wa.me (al negocio o al contacto indicado). */
+    waLink: function (texto, contacto) {
+      var numero = contacto ? Adapter.numeroWa(contacto) : CONFIG.whatsapp;
+      return 'https://wa.me/' + numero + '?text=' + encodeURIComponent(texto || 'Hola');
+    },
+
+    /** Repone las 4 citas de ejemplo (útil para pruebas). */
+    reiniciarDemo: function () {
+      writeLocal(demoRecords());
+      return Promise.resolve(readLocal());
+    }
+  };
+
+  global.StorageAdapter = Adapter;
+})(window);
+
+  </script>
+  <script>
+/**
+ * Grupo Medilab — Lógica de la landing pública
+ * Consume exclusivamente StorageAdapter.
+ */
+(function () {
+  'use strict';
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var A = window.StorageAdapter;
+    if (!A) return;
+
+    var C = A.config;
+
+    /* ---------- Menú móvil ---------- */
+    var menuBtn = document.getElementById('l-menuBtn');
+    var nav = document.getElementById('l-nav');
+    if (menuBtn && nav) {
+      menuBtn.addEventListener('click', function () {
+        var abierto = nav.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(abierto));
+      });
+      nav.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          nav.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    /* ---------- Fecha mínima = hoy ---------- */
+    var fecha = document.getElementById('l-fecha');
+    if (fecha) {
+      var hoy = new Date();
+      var offset = hoy.getTimezoneOffset() * 60000;
+      fecha.min = new Date(hoy.getTime() - offset).toISOString().slice(0, 10);
+    }
+
+    /* ---------- Botones de WhatsApp por servicio ---------- */
+    document.querySelectorAll('[data-servicio-wa]').forEach(function (btn) {
+      var area = btn.getAttribute('data-servicio-wa');
+      var texto = 'Hola ' + C.nombre + ' 👋 quisiera información sobre ' + area + '. ¿Podrían ayudarme?';
+      btn.href = A.waLink(texto);
+    });
+
+    var waHero = document.getElementById('l-waHero');
+    if (waHero) {
+      waHero.href = A.waLink('Hola ' + C.nombre + ' 👋 quisiera agendar una cita. ¿Me pueden ayudar?');
+    }
+
+    /* ---------- FAQ: solo un item abierto ---------- */
+    var detalles = document.querySelectorAll('.l-faq details');
+    detalles.forEach(function (d) {
+      d.addEventListener('toggle', function () {
+        if (!d.open) return;
+        detalles.forEach(function (otro) {
+          if (otro !== d) otro.open = false;
+        });
+      });
+    });
+
+    /* ---------- Formulario de agendamiento ---------- */
+    var form = document.getElementById('l-form');
+    var errorBox = document.getElementById('l-error');
+    var receipt = document.getElementById('l-receipt');
+
+    if (form) {
+      A.init();
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        if (errorBox) { errorBox.textContent = ''; errorBox.style.display = 'none'; }
+        if (typeof form.reportValidity === 'function' && !form.reportValidity()) return;
+
+        var datos = {
+          cliente_nombre: document.getElementById('l-nombre').value,
+          contacto: document.getElementById('l-contacto').value,
+          servicio_area: document.getElementById('l-servicio').value,
+          fecha_cita: document.getElementById('l-fecha').value,
+          turno: document.getElementById('l-turno').value,
+          motivo: document.getElementById('l-motivo').value
+        };
+
+        var boton = form.querySelector('button[type="submit"]');
+        var textoBoton = boton ? boton.textContent : '';
+        if (boton) { boton.disabled = true; boton.textContent = 'Guardando cita…'; }
+
+        A.crear(datos)
+          .then(function (cita) {
+            form.reset();
+            if (receipt) {
+              mostrarComprobante(cita);
+              receipt.classList.add('visible');
+              receipt.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          })
+          .catch(function (err) {
+            var mensaje = (err && err.errores && err.errores.join(' ')) || 'No se pudo guardar la cita. Intenta de nuevo.';
+            if (errorBox) { errorBox.textContent = mensaje; errorBox.style.display = 'block'; }
+          })
+          .then(function () {
+            if (boton) { boton.disabled = false; boton.textContent = textoBoton; }
+          });
+      });
+    }
+
+    function mostrarComprobante(cita) {
+      var folio = 'MED-' + String(cita.id || 0).padStart(4, '0');
+      document.getElementById('l-r-folio').textContent = folio;
+      document.getElementById('l-r-nombre').textContent = cita.cliente_nombre;
+      document.getElementById('l-r-contacto').textContent = cita.contacto;
+      document.getElementById('l-r-servicio').textContent = cita.servicio_area;
+      document.getElementById('l-r-fecha').textContent = formatearFecha(cita.fecha_cita);
+      document.getElementById('l-r-turno').textContent = cita.turno;
+      document.getElementById('l-r-estado').textContent = 'Pendiente de confirmación';
+
+      var texto = [
+        'Hola ' + C.nombre + ' 👋',
+        'Quisiera confirmar mi cita:',
+        'Folio: ' + folio,
+        'Nombre: ' + cita.cliente_nombre,
+        'Contacto: ' + cita.contacto,
+        'Área: ' + cita.servicio_area,
+        'Fecha: ' + formatearFecha(cita.fecha_cita),
+        'Turno: ' + cita.turno,
+        cita.motivo ? 'Motivo: ' + cita.motivo : '',
+        'Gracias.'
+      ].filter(Boolean).join('\n');
+
+      document.getElementById('l-r-wa').href = A.waLink(texto);
+    }
+
+    function formatearFecha(iso) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || '')) return iso || '';
+      try {
+        return new Date(iso + 'T12:00:00').toLocaleDateString('es-VE', {
+          day: '2-digit', month: 'long', year: 'numeric'
+        });
+      } catch (e) { return iso; }
+    }
+  });
+})();
+
+  </script>
+  <script>
+/**
+ * Grupo Medilab — Dashboard de recepción
+ * Consume exclusivamente StorageAdapter (PHP/MySQL o localStorage).
+ */
+(function () {
+  'use strict';
+
+  var A = window.StorageAdapter;
+  if (!A) return;
+
+  var C = A.config;
+  var PIN = C.pin || '1234';
+  var CLAVE_DESBLOQUEO = 'medilab_dashboard_unlocked';
+  var ESTADOS = ['pendiente', 'confirmada', 'atendida', 'cancelada'];
+  var LABELS = {
+    pendiente: 'Pendiente',
+    confirmada: 'Confirmada',
+    atendida: 'Atendida',
+    cancelada: 'Cancelada'
+  };
+
+  var todosGlobal = [];
+  var ultimosFiltrados = [];
+
+  function el(id) { return document.getElementById(id); }
+
+  function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  function ssRemove(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function folio(id) { return 'MED-' + String(id || 0).padStart(4, '0'); }
+
+  function fmtFecha(iso) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || '')) return iso || '';
+    try {
+      return new Date(iso + 'T12:00:00').toLocaleDateString('es-VE', { day: '2-digit', month: 'short', year: 'numeric' });
+    } catch (e) { return iso; }
+  }
+
+  function toast(mensaje) {
+    var anterior = document.querySelector('.db-toast');
+    if (anterior) anterior.remove();
+    var t = document.createElement('div');
+    t.className = 'db-toast';
+    t.textContent = mensaje;
+    document.body.appendChild(t);
+    setTimeout(function () { if (t.parentNode) t.remove(); }, 2800);
+  }
+
+  function filtrarLocal(arr, f) {
+    var q = String(f.buscar || '').toLowerCase().trim();
+    return arr.filter(function (r) {
+      if (f.servicio_area && r.servicio_area !== f.servicio_area) return false;
+      if (f.estado && r.estado !== f.estado) return false;
+      if (q && [r.cliente_nombre, r.contacto, r.motivo].join(' ').toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+  }
+
+  function opcionesEstado(actual) {
+    return ESTADOS.map(function (e) {
+      return '<option value="' + e + '"' + (e === actual ? ' selected' : '') + '>' + LABELS[e] + '</option>';
+    }).join('');
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var lock = el('db-lock');
+    var app = el('db-app');
+    var pinInput = el('db-pin');
+    var lockError = el('db-lockError');
+
+    function bloquear() {
+      if (app) app.hidden = true;
+      if (lock) lock.hidden = false;
+      if (pinInput) { pinInput.value = ''; pinInput.focus(); }
+      if (lockError) lockError.textContent = '';
+      ssRemove(CLAVE_DESBLOQUEO);
+    }
+
+    function desbloquear() {
+      if (lock) lock.hidden = true;
+      if (app) app.hidden = false;
+      ssSet(CLAVE_DESBLOQUEO, '1');
+      A.init().then(cargar);
+    }
+
+    function intentarPin() {
+      var valor = (pinInput && pinInput.value.trim()) || '';
+      if (valor === PIN) {
+        desbloquear();
+      } else {
+        if (lockError) lockError.textContent = 'PIN incorrecto. Intenta de nuevo.';
+        if (pinInput) { pinInput.select(); pinInput.focus(); }
+      }
+    }
+
+    if (el('db-unlock')) el('db-unlock').addEventListener('click', intentarPin);
+    if (pinInput) {
+      pinInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); intentarPin(); }
+      });
+    }
+    if (el('db-logout')) el('db-logout').addEventListener('click', function () {
+      bloquear();
+      toast('Sesión cerrada');
+    });
+
+    if (ssGet(CLAVE_DESBLOQUEO) === '1') desbloquear();
+    else bloquear();
+
+    /* ---------- Filtros ---------- */
+    var temporizador;
+    function alFiltrar() {
+      clearTimeout(temporizador);
+      temporizador = setTimeout(cargar, 120);
+    }
+    ['db-buscar', 'db-area', 'db-estado'].forEach(function (id) {
+      var n = el(id);
+      if (n) n.addEventListener('input', alFiltrar);
+    });
+
+    if (el('db-limpiar')) {
+      el('db-limpiar').addEventListener('click', function () {
+        if (el('db-buscar')) el('db-buscar').value = '';
+        if (el('db-area')) el('db-area').value = '';
+        if (el('db-estado')) el('db-estado').value = '';
+        cargar();
+      });
+    }
+
+    /* ---------- Acciones sobre registros ---------- */
+    document.addEventListener('change', function (e) {
+      var selector = e.target.closest('[data-estado-id]');
+      if (!selector) return;
+      var id = Number(selector.getAttribute('data-estado-id'));
+      var estado = selector.value;
+      selector.disabled = true;
+      A.actualizarEstado(id, estado)
+        .then(function () { toast('Estado actualizado a ' + LABELS[estado]); return cargar(); })
+        .catch(function () { toast('No se pudo actualizar el estado'); cargar(); });
+    });
+
+    document.addEventListener('click', function (e) {
+      var boton = e.target.closest('[data-wa-id]');
+      if (!boton) return;
+      var id = Number(boton.getAttribute('data-wa-id'));
+      var r = todosGlobal.find(function (x) { return Number(x.id) === id; });
+      if (!r) return;
+      var texto = [
+        'Hola ' + r.cliente_nombre + ' 👋',
+        'Tu cita en ' + C.nombre + ' fue ' + (r.estado === 'confirmada' ? 'confirmada' : 'actualizada') + '.',
+        'Folio: ' + folio(r.id),
+        'Área: ' + r.servicio_area,
+        'Fecha: ' + fmtFecha(r.fecha_cita),
+        'Turno: ' + r.turno,
+        'Estado: ' + LABELS[r.estado],
+        'Por favor confirma tu asistencia. ¡Gracias!'
+      ].join('\n');
+      window.open(A.waLink(texto, r.contacto), '_blank', 'noopener,noreferrer');
+    });
+
+    /* ---------- Modal: nueva cita manual ---------- */
+    var modal = el('db-modal');
+    function abrirModal() {
+      if (!modal) return;
+      modal.hidden = false;
+      var f = el('db-modalForm');
+      if (f) f.reset();
+      if (el('db-m-error')) el('db-m-error').textContent = '';
+      var fechaM = el('db-m-fecha');
+      if (fechaM) {
+        var hoy = new Date();
+        fechaM.min = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      }
+      if (el('db-m-nombre')) el('db-m-nombre').focus();
+    }
+    function cerrarModal() { if (modal) modal.hidden = true; }
+
+    if (el('db-nueva')) el('db-nueva').addEventListener('click', abrirModal);
+    if (el('db-cancelar')) el('db-cancelar').addEventListener('click', cerrarModal);
+    if (modal) {
+      modal.addEventListener('click', function (e) { if (e.target === modal) cerrarModal(); });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal && !modal.hidden) cerrarModal();
+    });
+
+    if (el('db-modalForm')) {
+      el('db-modalForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var f = e.currentTarget;
+        if (typeof f.reportValidity === 'function' && !f.reportValidity()) return;
+        var datos = {
+          cliente_nombre: el('db-m-nombre').value,
+          contacto: el('db-m-contacto').value,
+          servicio_area: el('db-m-servicio').value,
+          fecha_cita: el('db-m-fecha').value,
+          turno: el('db-m-turno').value,
+          motivo: el('db-m-motivo').value
+        };
+        var btn = el('db-guardar');
+        if (btn) btn.disabled = true;
+        A.crear(datos)
+          .then(function () {
+            cerrarModal();
+            toast('Cita manual registrada');
+            return cargar();
+          })
+          .catch(function (err) {
+            var msg = (err && err.errores && err.errores.join(' ')) || 'No se pudo guardar.';
+            if (el('db-m-error')) el('db-m-error').textContent = msg;
+          })
+          .then(function () { if (btn) btn.disabled = false; });
+      });
+    }
+
+    /* ---------- Exportar CSV ---------- */
+    if (el('db-exportar')) el('db-exportar').addEventListener('click', exportarCSV);
+
+    function exportarCSV() {
+      var filas = [['Folio', 'Nombre', 'Contacto', 'Area', 'Fecha', 'Turno', 'Motivo', 'Estado', 'Creado']];
+      ultimosFiltrados.forEach(function (r) {
+        filas.push([
+          folio(r.id), r.cliente_nombre, r.contacto, r.servicio_area,
+          r.fecha_cita, r.turno, r.motivo, LABELS[r.estado] || r.estado, r.creado_en
+        ]);
+      });
+      var csv = '\uFEFF' + filas.map(function (fila) {
+        return fila.map(function (v) {
+          return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+        }).join(',');
+      }).join('\r\n');
+
+      try {
+        var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'citas_medilab_filtradas.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        toast('CSV descargado (' + ultimosFiltrados.length + ' registros)');
+      } catch (e) {
+        toast('No se pudo descargar el CSV');
+      }
+    }
+
+    /* ---------- Carga y pintado ---------- */
+    function actualizarModo() {
+      var n = el('db-mode');
+      if (!n) return;
+      var esMysql = A.modo === 'mysql';
+      n.textContent = esMysql ? '● MySQL conectado' : '● Modo demo offline';
+      n.classList.toggle('demo', !esMysql);
+    }
+
+    function cargar() {
+      return A.listar({}).then(function (todos) {
+        todosGlobal = todos || [];
+        pintarResumen(todosGlobal);
+
+        var f = {
+          buscar: el('db-buscar') ? el('db-buscar').value : '',
+          servicio_area: el('db-area') ? el('db-area').value : '',
+          estado: el('db-estado') ? el('db-estado').value : ''
+        };
+        ultimosFiltrados = filtrarLocal(todosGlobal, f);
+        pintarLista(ultimosFiltrados);
+
+        if (el('db-count')) {
+          el('db-count').textContent = ultimosFiltrados.length + ' de ' + todosGlobal.length + ' citas';
+        }
+        actualizarModo();
+      }).catch(function () {
+        toast('No se pudieron cargar las citas');
+      });
+    }
+
+    function pintarResumen(todos) {
+      function cuenta(e) { return todos.filter(function (r) { return r.estado === e; }).length; }
+      if (el('db-total')) el('db-total').textContent = todos.length;
+      if (el('db-pendientes')) el('db-pendientes').textContent = cuenta('pendiente');
+      if (el('db-confirmadas')) el('db-confirmadas').textContent = cuenta('confirmada');
+      if (el('db-atendidas')) el('db-atendidas').textContent = cuenta('atendida');
+    }
+
+    function pintarLista(lista) {
+      var tbody = el('db-tbody');
+      var cards = el('db-cards');
+
+      if (!lista.length) {
+        var vacio = '<div class="db-empty">No hay citas que coincidan con los filtros.</div>';
+        if (tbody) tbody.innerHTML = '<tr><td colspan="7">' + vacio + '</td></tr>';
+        if (cards) cards.innerHTML = vacio;
+        return;
+      }
+
+      if (tbody) {
+        tbody.innerHTML = lista.map(function (r) {
+          return '<tr>' +
+            '<td><span class="db-nombre">' + esc(r.cliente_nombre) + '</span><span class="db-sub">' + folio(r.id) + '</span></td>' +
+            '<td>' + esc(r.contacto) + '</td>' +
+            '<td>' + esc(r.servicio_area) + '</td>' +
+            '<td>' + esc(fmtFecha(r.fecha_cita)) + '<span class="db-sub">' + esc(r.turno) + '</span></td>' +
+            '<td>' + (esc(r.motivo) || '—') + '</td>' +
+            '<td><span class="db-pill ' + r.estado + '">' + (LABELS[r.estado] || r.estado) + '</span></td>' +
+            '<td><div class="db-row-actions">' +
+              '<select aria-label="Cambiar estado de ' + esc(r.cliente_nombre) + '" data-estado-id="' + r.id + '">' + opcionesEstado(r.estado) + '</select>' +
+              '<button type="button" class="db-btn db-btn-accent db-btn-sm" data-wa-id="' + r.id + '">WhatsApp</button>' +
+            '</div></td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      if (cards) {
+        cards.innerHTML = lista.map(function (r) {
+          return '<article class="db-card">' +
+            '<div class="db-card-head"><strong>' + esc(r.cliente_nombre) + '</strong><span class="db-pill ' + r.estado + '">' + (LABELS[r.estado] || r.estado) + '</span></div>' +
+            '<div class="db-card-meta">' +
+              '<div><span>Folio</span><b>' + folio(r.id) + '</b></div>' +
+              '<div><span>Contacto</span><b>' + esc(r.contacto) + '</b></div>' +
+              '<div><span>Área</span><b>' + esc(r.servicio_area) + '</b></div>' +
+              '<div><span>Fecha y turno</span><b>' + esc(fmtFecha(r.fecha_cita)) + ' · ' + esc(r.turno) + '</b></div>' +
+            '</div>' +
+            '<p style="font-size:.8rem;color:var(--muted);margin:0 0 12px">' + (esc(r.motivo) || 'Sin motivo') + '</p>' +
+            '<div class="db-card-actions">' +
+              '<select aria-label="Cambiar estado" data-estado-id="' + r.id + '">' + opcionesEstado(r.estado) + '</select>' +
+              '<button type="button" class="db-btn db-btn-accent db-btn-sm" data-wa-id="' + r.id + '">WhatsApp</button>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }
+    }
+  });
+})();
+
+  </script>
+  <script>
+
+/* ===== Control del interruptor de vistas ===== */
+document.addEventListener('DOMContentLoaded', function () {
+  var bCliente = document.getElementById('swCliente');
+  var bRecepcion = document.getElementById('swRecepcion');
+  var vCliente = document.getElementById('view-cliente');
+  var vRecepcion = document.getElementById('view-recepcion');
+
+  function activar(cual) {
+    var esCliente = cual === 'cliente';
+    if (vCliente) vCliente.hidden = !esCliente;
+    if (vRecepcion) vRecepcion.hidden = esCliente;
+    if (bCliente) bCliente.classList.toggle('active', esCliente);
+    if (bRecepcion) bRecepcion.classList.toggle('active', !esCliente);
+    if (bCliente) bCliente.setAttribute('aria-selected', String(esCliente));
+    if (bRecepcion) bRecepcion.setAttribute('aria-selected', String(!esCliente));
+    window.scrollTo(0, 0);
+  }
+
+  if (bCliente) bCliente.addEventListener('click', function () { activar('cliente'); });
+  if (bRecepcion) bRecepcion.addEventListener('click', function () { activar('recepcion'); });
+
+  var year = document.getElementById('l-year');
+  if (year) year.textContent = new Date().getFullYear();
+
+  var cancelar2 = document.getElementById('db-cancelar2');
+  if (cancelar2) {
+    cancelar2.addEventListener('click', function () {
+      var modal = document.getElementById('db-modal');
+      if (modal) modal.hidden = true;
+    });
+  }
+
+  activar('cliente');
+
+  /* ===== Modal comercial: aparece siempre a los 5 segundos ===== */
+  (function () {
+    var overlay = document.getElementById('saleOverlay');
+    var cerrar = document.getElementById('saleClose');
+    var yaMostrado = false;
+
+    function mostrar() {
+      if (yaMostrado || !overlay) return;
+      yaMostrado = true;
+      overlay.hidden = false;
+    }
+    function ocultar() {
+      if (overlay) overlay.hidden = true;
+    }
+
+    if (cerrar) cerrar.addEventListener('click', ocultar);
+    if (overlay) {
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) ocultar();
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && overlay && !overlay.hidden) ocultar();
+    });
+
+    /* Si el usuario cambia de pestaña justo cuando vence el tiempo,
+       se muestra apenas vuelve a la página. */
+    function disparar() {
+      if (document.visibilityState === 'hidden') {
+        document.addEventListener('visibilitychange', function alVolver() {
+          if (document.visibilityState === 'visible') {
+            document.removeEventListener('visibilitychange', alVolver);
+            mostrar();
+          }
+        });
+      } else {
+        mostrar();
+      }
+    }
+
+    setTimeout(disparar, 5000);
+  })();
+});
+
+  </script>
+</body>
+</html>
